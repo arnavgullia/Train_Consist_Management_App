@@ -58,7 +58,8 @@ public class UC1_InitializeTrainApp {
 
         // Display initial summary
         trainApp.displayInitialSummary();
-
+        //hello
         System.out.println("Program execution completed successfully!");
     }
 }
+
