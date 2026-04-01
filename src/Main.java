@@ -2,50 +2,79 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * UC1 - Initialize Train and Display Consist Summary
+ * UC2 - Add Passenger Bogies to Train (ArrayList Operations)
  *
- * Objective: Initialize the Train Consist Management App and display
- * the initial state of the train.
+ * Objective: Allow dynamic insertion and removal of passenger bogies
+ * using ArrayList.
  *
  * Key Concepts:
- * - Class: Container for program data and logic
- * - Main Method: Entry point of the Java application
- * - Static Keyword: Allows JVM to invoke main() without object instance
- * - ArrayList: Resizable list for storing bogies dynamically
- * - List Interface: Abstraction over List implementations
+ * - ArrayList: Resizable collection allowing insertion and deletion
+ * - add() Method: Inserts elements into the list
+ * - remove() Method: Deletes elements from the list
+ * - contains() Method: Checks whether element exists
+ * - Insertion Order Preservation: ArrayList maintains order
+ * - CRUD Operations: Create, Read, Update, Delete operations
  */
 
 public class Main {
 
-    // Instance variable to store bogies
-    private List<String> bogies;
+    // ArrayList to store passenger bogies
+    private List<String> passengerBogies;
 
     /**
-     * Constructor to initialize the train consist
+     * Constructor to initialize the passenger bogies collection
      */
     public Main() {
-        // Create an empty ArrayList to store bogies
-        this.bogies = new ArrayList<>();
+        this.passengerBogies = new ArrayList<>();
     }
 
     /**
-     * Method to display welcome message and initial consist summary
+     * Method to add a bogie to the train
+     * @param bogie the bogie to add
      */
-    public void displayInitialSummary() {
-        System.out.println("=== Train Consist Management App ===");
-        System.out.println("Welcome to the Train Consist Management System!");
-        System.out.println();
-        displayConsistSummary();
+    public void addBogie(String bogie) {
+        passengerBogies.add(bogie);
+        System.out.println("✓ Added bogie: " + bogie);
     }
 
     /**
-     * Method to display current consist summary
+     * Method to remove a bogie from the train
+     * @param bogie the bogie to remove
+     * @return true if removed, false if not found
      */
-    private void displayConsistSummary() {
-        System.out.println("--- Initial Train Configuration ---");
-        System.out.println("Total Bogies: " + bogies.size());
-        System.out.println("Consist Details: " + (bogies.isEmpty() ?
-                "Empty - Ready to add bogies" : bogies.toString()));
+    public boolean removeBogie(String bogie) {
+        boolean removed = passengerBogies.remove(bogie);
+        if (removed) {
+            System.out.println("✓ Removed bogie: " + bogie);
+        } else {
+            System.out.println("✗ Bogie not found: " + bogie);
+        }
+        return removed;
+    }
+
+    /**
+     * Method to check if a bogie exists in the train
+     * @param bogie the bogie to check
+     * @return true if exists, false otherwise
+     */
+    public boolean contains(String bogie) {
+        return passengerBogies.contains(bogie);
+    }
+
+    /**
+     * Method to display all bogies in the train
+     */
+    public void displayBogies() {
+        System.out.println("Current Train Consist:");
+        System.out.println("Total Bogies: " + passengerBogies.size());
+
+        if (passengerBogies.isEmpty()) {
+            System.out.println("No bogies in the train.");
+        } else {
+            for (int i = 0; i < passengerBogies.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + passengerBogies.get(i));
+            }
+        }
         System.out.println();
     }
 
@@ -53,12 +82,36 @@ public class Main {
      * Main method - Entry point of the application
      */
     public static void main(String[] args) {
-        // Create instance of Train App
+        System.out.println("=== UC2: Add Passenger Bogies to Train ===\n");
+
         Main trainApp = new Main();
 
-        // Display initial summary
-        trainApp.displayInitialSummary();
-        //hshd
+        // CRUD Operations Demo
+        System.out.println("--- CREATE (Adding Bogies) ---");
+        trainApp.addBogie("Sleeper");
+        trainApp.addBogie("AC Chair");
+        trainApp.addBogie("First Class");
+        System.out.println();
+
+        System.out.println("--- READ (Display Bogies) ---");
+        trainApp.displayBogies();
+
+        System.out.println("--- DELETE (Removing Bogie) ---");
+        trainApp.removeBogie("AC Chair");
+        System.out.println();
+
+        System.out.println("--- VERIFY Existence ---");
+        String checkBogie = "Sleeper";
+        if (trainApp.contains(checkBogie)) {
+            System.out.println("✓ " + checkBogie + " exists in the train.");
+        } else {
+            System.out.println("✗ " + checkBogie + " does not exist in the train.");
+        }
+        System.out.println();
+
+        System.out.println("--- Final Train Configuration ---");
+        trainApp.displayBogies();
+
         System.out.println("Program execution completed successfully!");
     }
 }
