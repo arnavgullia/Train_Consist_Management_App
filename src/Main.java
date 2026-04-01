@@ -1,79 +1,75 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * UC2 - Add Passenger Bogies to Train (ArrayList Operations)
+ * UC3 - Track Unique Bogie IDs (HashSet)
  *
- * Objective: Allow dynamic insertion and removal of passenger bogies
- * using ArrayList.
+ * Objective: Ensure no duplicate bogie IDs are added to the train.
  *
  * Key Concepts:
- * - ArrayList: Resizable collection allowing insertion and deletion
- * - add() Method: Inserts elements into the list
- * - remove() Method: Deletes elements from the list
- * - contains() Method: Checks whether element exists
- * - Insertion Order Preservation: ArrayList maintains order
- * - CRUD Operations: Create, Read, Update, Delete operations
+ * - HashSet: Stores unique elements
+ * - Set Interface: Collection that doesn't allow duplicate elements
+ * - HashSet Implementation: Uses hashing for fast access
+ * - add() Method: Inserts values into the set
+ * - Automatic Deduplication: HashSet ensures uniqueness without manual checks
+ * - Unordered Storage: Elements not stored using index positions
  */
 
 public class Main {
 
-    // ArrayList to store passenger bogies
-    private List<String> passengerBogies;
+    // HashSet to store unique bogie IDs
+    private Set<String> bogieIDs;
 
     /**
-     * Constructor to initialize the passenger bogies collection
+     * Constructor to initialize the bogie IDs set
      */
     public Main() {
-        this.passengerBogies = new ArrayList<>();
+        this.bogieIDs = new HashSet<>();
     }
 
     /**
-     * Method to add a bogie to the train
-     * @param bogie the bogie to add
+     * Method to add a bogie ID to the set
+     * @param bogieID the unique identifier for the bogie
+     * @return true if added (was not previously present), false if duplicate
      */
-    public void addBogie(String bogie) {
-        passengerBogies.add(bogie);
-        System.out.println("✓ Added bogie: " + bogie);
-    }
-
-    /**
-     * Method to remove a bogie from the train
-     * @param bogie the bogie to remove
-     * @return true if removed, false if not found
-     */
-    public boolean removeBogie(String bogie) {
-        boolean removed = passengerBogies.remove(bogie);
-        if (removed) {
-            System.out.println("✓ Removed bogie: " + bogie);
+    public boolean addBogieID(String bogieID) {
+        boolean added = bogieIDs.add(bogieID);
+        if (added) {
+            System.out.println("✓ Added unique bogie ID: " + bogieID);
         } else {
-            System.out.println("✗ Bogie not found: " + bogie);
+            System.out.println("✗ Duplicate detected - ID already exists: " + bogieID);
         }
-        return removed;
+        return added;
     }
 
     /**
-     * Method to check if a bogie exists in the train
-     * @param bogie the bogie to check
+     * Method to check if a bogie ID exists
+     * @param bogieID the ID to check
      * @return true if exists, false otherwise
      */
-    public boolean contains(String bogie) {
-        return passengerBogies.contains(bogie);
+    public boolean contains(String bogieID) {
+        return bogieIDs.contains(bogieID);
     }
 
     /**
-     * Method to display all bogies in the train
+     * Method to get total count of unique bogie IDs
+     * @return size of the set
      */
-    public void displayBogies() {
-        System.out.println("Current Train Consist:");
-        System.out.println("Total Bogies: " + passengerBogies.size());
+    public int getTotalUniqueIDs() {
+        return bogieIDs.size();
+    }
 
-        if (passengerBogies.isEmpty()) {
+    /**
+     * Method to display all unique bogie IDs
+     */
+    public void displayUniqueBogieIDs() {
+        System.out.println("--- Unique Bogie IDs in Train ---");
+        System.out.println("Total Unique Bogie IDs: " + bogieIDs.size());
+
+        if (bogieIDs.isEmpty()) {
             System.out.println("No bogies in the train.");
         } else {
-            for (int i = 0; i < passengerBogies.size(); i++) {
-                System.out.println("  " + (i + 1) + ". " + passengerBogies.get(i));
-            }
+            System.out.println("Bogie IDs: " + bogieIDs);
         }
         System.out.println();
     }
@@ -82,36 +78,34 @@ public class Main {
      * Main method - Entry point of the application
      */
     public static void main(String[] args) {
-        System.out.println("=== UC2: Add Passenger Bogies to Train ===\n");
+        System.out.println("=== UC3: Track Unique Bogie IDs (HashSet) ===\n");
 
         Main trainApp = new Main();
 
-        // CRUD Operations Demo
-        System.out.println("--- CREATE (Adding Bogies) ---");
-        trainApp.addBogie("Sleeper");
-        trainApp.addBogie("AC Chair");
-        trainApp.addBogie("First Class");
+        System.out.println("--- Adding Bogie IDs ---");
+        trainApp.addBogieID("BG001");
+        trainApp.addBogieID("BG002");
+        trainApp.addBogieID("BG003");
+        trainApp.addBogieID("BG004");
         System.out.println();
 
-        System.out.println("--- READ (Display Bogies) ---");
-        trainApp.displayBogies();
-
-        System.out.println("--- DELETE (Removing Bogie) ---");
-        trainApp.removeBogie("AC Chair");
+        System.out.println("--- Attempting Duplicate Insertions ---");
+        trainApp.addBogieID("BG001");  // Duplicate
+        trainApp.addBogieID("BG002");  // Duplicate
         System.out.println();
 
-        System.out.println("--- VERIFY Existence ---");
-        String checkBogie = "Sleeper";
-        if (trainApp.contains(checkBogie)) {
-            System.out.println("✓ " + checkBogie + " exists in the train.");
+        System.out.println("--- Checking for Existence ---");
+        String checkID = "BG001";
+        if (trainApp.contains(checkID)) {
+            System.out.println("✓ " + checkID + " exists in the system.");
         } else {
-            System.out.println("✗ " + checkBogie + " does not exist in the train.");
+            System.out.println("✗ " + checkID + " does not exist.");
         }
         System.out.println();
 
-        System.out.println("--- Final Train Configuration ---");
-        trainApp.displayBogies();
+        trainApp.displayUniqueBogieIDs();
 
-        System.out.println("Program execution completed successfully!");
+        System.out.println("Total Unique Bogie IDs Tracked: " + trainApp.getTotalUniqueIDs());
+        System.out.println("\nProgram execution completed successfully!");
     }
 }
