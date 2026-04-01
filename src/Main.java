@@ -1,109 +1,97 @@
-import java.util.LinkedList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
- * UC4 - Maintain Ordered Bogie IDs (LinkedList)
+ * UC5 - Preserve Insertion Order of Bogies (LinkedHashSet)
  *
- * Objective: Maintain ordered bogie IDs using LinkedList for efficient
- * insertion and deletion operations.
+ * Objective: Maintain insertion order while enforcing uniqueness of bogies.
  *
  * Key Concepts:
- * - LinkedList: Doubly linked list with node-based implementation
- * - Node Structure Concept: Elements connected via node references
- * - addFirst() / addLast(): Attach bogies at beginning or end
- * - add(index, element): Insert bogie in the middle
- * - removeFirst() / removeLast(): Detach bogies from head or tail
- * - Order Preservation: Maintains physical sequence of train bogies
+ * - LinkedHashSet: Hash table with linked list implementation
+ * - Stores unique elements while maintaining insertion order
+ * - Set Interface: Collection that doesn't allow duplicates
+ * - add() Method: Inserts bogie, ignores if already exists
+ * - Automatic Deduplication: LinkedHashSet removes duplicates internally
+ * - Ordered Iteration: Elements returned in insertion order
  */
 
 public class Main {
 
-    // LinkedList to store bogies in order
-    private LinkedList<String> consist;
+    // LinkedHashSet to store bogies with unique values in insertion order
+    private Set<String> trainFormation;
 
     /**
-     * Constructor to initialize the linked list consist
+     * Constructor to initialize the linked hash set
      */
     public Main() {
-        this.consist = new LinkedList<>();
+        this.trainFormation = new LinkedHashSet<>();
     }
 
     /**
-     * Method to add a bogie at the end of the train
-     * @param bogie the bogie to add
+     * Method to attach a bogie to the train
+     * @param bogie the bogie to attach
+     * @return true if successfully attached, false if already attached
      */
-    public void addLast(String bogie) {
-        consist.addLast(bogie);
-        System.out.println("✓ Added " + bogie + " at the end of the train.");
-    }
-
-    /**
-     * Method to add a bogie at the beginning of the train
-     * @param bogie the bogie to add
-     */
-    public void addFirst(String bogie) {
-        consist.addFirst(bogie);
-        System.out.println("✓ Added " + bogie + " at the beginning of the train.");
-    }
-
-    /**
-     * Method to insert a bogie at a specific position
-     * @param index the position to insert (0-based)
-     * @param bogie the bogie to insert
-     */
-    public void insertAt(int index, String bogie) {
-        if (index >= 0 && index <= consist.size()) {
-            consist.add(index, bogie);
-            System.out.println("✓ Inserted " + bogie + " at position " + index);
+    public boolean attachBogie(String bogie) {
+        boolean attached = trainFormation.add(bogie);
+        if (attached) {
+            System.out.println("✓ Attached bogie: " + bogie);
         } else {
-            System.out.println("✗ Invalid index: " + index);
+            System.out.println("✗ Duplicate bogie - Cannot attach: " + bogie + " (already in formation)");
         }
+        return attached;
     }
 
     /**
-     * Method to remove the first bogie
-     * @return the removed bogie or null if list is empty
+     * Method to check if a bogie is in the formation
+     * @param bogie the bogie to check
+     * @return true if exists, false otherwise
      */
-    public String removeFirst() {
-        if (consist.isEmpty()) {
-            System.out.println("✗ Cannot remove from empty train.");
-            return null;
+    public boolean contains(String bogie) {
+        return trainFormation.contains(bogie);
+    }
+
+    /**
+     * Method to remove a bogie from the train
+     * @param bogie the bogie to remove
+     * @return true if removed, false if not found
+     */
+    public boolean removeBogie(String bogie) {
+        boolean removed = trainFormation.remove(bogie);
+        if (removed) {
+            System.out.println("✓ Removed bogie: " + bogie);
+        } else {
+            System.out.println("✗ Bogie not found: " + bogie);
         }
-        String removed = consist.removeFirst();
-        System.out.println("✓ Removed " + removed + " from the beginning.");
         return removed;
     }
 
     /**
-     * Method to remove the last bogie
-     * @return the removed bogie or null if list is empty
+     * Method to get total number of bogies
+     * @return size of the formation
      */
-    public String removeLast() {
-        if (consist.isEmpty()) {
-            System.out.println("✗ Cannot remove from empty train.");
-            return null;
-        }
-        String removed = consist.removeLast();
-        System.out.println("✓ Removed " + removed + " from the end.");
-        return removed;
+    public int getTotalBogies() {
+        return trainFormation.size();
     }
 
     /**
-     * Method to display the ordered train consist
+     * Method to display the train formation in order
      */
-    public void displayConsist() {
-        System.out.println("--- Current Train Consist (Ordered) ---");
-        System.out.println("Total Bogies: " + consist.size());
+    public void displayFormation() {
+        System.out.println("--- Current Train Formation ---");
+        System.out.println("Total Bogies: " + trainFormation.size());
 
-        if (consist.isEmpty()) {
-            System.out.println("Train is empty.");
+        if (trainFormation.isEmpty()) {
+            System.out.println("Train formation is empty.");
         } else {
-            System.out.print("Formation: ");
-            for (int i = 0; i < consist.size(); i++) {
-                System.out.print(consist.get(i));
-                if (i < consist.size() - 1) {
+            System.out.print("Formation (in attachment order): ");
+            int count = 1;
+            for (String bogie : trainFormation) {
+                System.out.print(count + "." + bogie);
+                if (count < trainFormation.size()) {
                     System.out.print(" --> ");
                 }
+                count++;
             }
             System.out.println();
         }
@@ -114,36 +102,44 @@ public class Main {
      * Main method - Entry point of the application
      */
     public static void main(String[] args) {
-        System.out.println("=== UC4: Maintain Ordered Bogie IDs (LinkedList) ===\n");
+        System.out.println("=== UC5: Preserve Insertion Order of Bogies (LinkedHashSet) ===\n");
 
         Main trainApp = new Main();
 
-        // Building the initial train
-        System.out.println("--- Adding Initial Bogies ---");
-        trainApp.addLast("Engine");
-        trainApp.addLast("Sleeper");
-        trainApp.addLast("AC");
-        trainApp.addLast("Cargo");
-        trainApp.addLast("Guard");
+        // Attach bogies in specific order
+        System.out.println("--- Attaching Bogies in Order ---");
+        trainApp.attachBogie("Engine");
+        trainApp.attachBogie("Sleeper");
+        trainApp.attachBogie("Cargo");
+        trainApp.attachBogie("Guard");
         System.out.println();
 
-        trainApp.displayConsist();
+        trainApp.displayFormation();
 
-        // Insert a pantry car at position 2
-        System.out.println("--- Inserting Pantry Car at Position 2 ---");
-        trainApp.insertAt(2, "Pantry");
-        trainApp.displayConsist();
+        // Attempt to attach duplicate
+        System.out.println("--- Attempting to Attach Duplicate Bogies ---");
+        trainApp.attachBogie("Sleeper");  // Duplicate - should be ignored
+        trainApp.attachBogie("Cargo");    // Duplicate - should be ignored
+        System.out.println();
 
-        // Remove first bogie
-        System.out.println("--- Removing First Bogie ---");
-        trainApp.removeFirst();
-        trainApp.displayConsist();
+        trainApp.displayFormation();
 
-        // Remove last bogie
-        System.out.println("--- Removing Last Bogie ---");
-        trainApp.removeLast();
-        trainApp.displayConsist();
+        // Verify existence
+        System.out.println("--- Verifying Existence ---");
+        String checkBogie = "Sleeper";
+        if (trainApp.contains(checkBogie)) {
+            System.out.println("✓ " + checkBogie + " is in the formation.");
+        } else {
+            System.out.println("✗ " + checkBogie + " is not in the formation.");
+        }
+        System.out.println();
 
-        System.out.println("Program execution completed successfully!");
+        // Remove and display
+        System.out.println("--- Removing a Bogie ---");
+        trainApp.removeBogie("Cargo");
+        trainApp.displayFormation();
+
+        System.out.println("Total Bogies in Formation: " + trainApp.getTotalBogies());
+        System.out.println("\nProgram execution completed successfully!");
     }
 }
