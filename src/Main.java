@@ -1,75 +1,111 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
- * UC3 - Track Unique Bogie IDs (HashSet)
+ * UC4 - Maintain Ordered Bogie IDs (LinkedList)
  *
- * Objective: Ensure no duplicate bogie IDs are added to the train.
+ * Objective: Maintain ordered bogie IDs using LinkedList for efficient
+ * insertion and deletion operations.
  *
  * Key Concepts:
- * - HashSet: Stores unique elements
- * - Set Interface: Collection that doesn't allow duplicate elements
- * - HashSet Implementation: Uses hashing for fast access
- * - add() Method: Inserts values into the set
- * - Automatic Deduplication: HashSet ensures uniqueness without manual checks
- * - Unordered Storage: Elements not stored using index positions
+ * - LinkedList: Doubly linked list with node-based implementation
+ * - Node Structure Concept: Elements connected via node references
+ * - addFirst() / addLast(): Attach bogies at beginning or end
+ * - add(index, element): Insert bogie in the middle
+ * - removeFirst() / removeLast(): Detach bogies from head or tail
+ * - Order Preservation: Maintains physical sequence of train bogies
  */
 
 public class Main {
 
-    // HashSet to store unique bogie IDs
-    private Set<String> bogieIDs;
+    // LinkedList to store bogies in order
+    private LinkedList<String> consist;
 
     /**
-     * Constructor to initialize the bogie IDs set
+     * Constructor to initialize the linked list consist
      */
     public Main() {
-        this.bogieIDs = new HashSet<>();
+        this.consist = new LinkedList<>();
     }
 
     /**
-     * Method to add a bogie ID to the set
-     * @param bogieID the unique identifier for the bogie
-     * @return true if added (was not previously present), false if duplicate
+     * Method to add a bogie at the end of the train
+     * @param bogie the bogie to add
      */
-    public boolean addBogieID(String bogieID) {
-        boolean added = bogieIDs.add(bogieID);
-        if (added) {
-            System.out.println("✓ Added unique bogie ID: " + bogieID);
+    public void addLast(String bogie) {
+        consist.addLast(bogie);
+        System.out.println("✓ Added " + bogie + " at the end of the train.");
+    }
+
+    /**
+     * Method to add a bogie at the beginning of the train
+     * @param bogie the bogie to add
+     */
+    public void addFirst(String bogie) {
+        consist.addFirst(bogie);
+        System.out.println("✓ Added " + bogie + " at the beginning of the train.");
+    }
+
+    /**
+     * Method to insert a bogie at a specific position
+     * @param index the position to insert (0-based)
+     * @param bogie the bogie to insert
+     */
+    public void insertAt(int index, String bogie) {
+        if (index >= 0 && index <= consist.size()) {
+            consist.add(index, bogie);
+            System.out.println("✓ Inserted " + bogie + " at position " + index);
         } else {
-            System.out.println("✗ Duplicate detected - ID already exists: " + bogieID);
+            System.out.println("✗ Invalid index: " + index);
         }
-        return added;
     }
 
     /**
-     * Method to check if a bogie ID exists
-     * @param bogieID the ID to check
-     * @return true if exists, false otherwise
+     * Method to remove the first bogie
+     * @return the removed bogie or null if list is empty
      */
-    public boolean contains(String bogieID) {
-        return bogieIDs.contains(bogieID);
+    public String removeFirst() {
+        if (consist.isEmpty()) {
+            System.out.println("✗ Cannot remove from empty train.");
+            return null;
+        }
+        String removed = consist.removeFirst();
+        System.out.println("✓ Removed " + removed + " from the beginning.");
+        return removed;
     }
 
     /**
-     * Method to get total count of unique bogie IDs
-     * @return size of the set
+     * Method to remove the last bogie
+     * @return the removed bogie or null if list is empty
      */
-    public int getTotalUniqueIDs() {
-        return bogieIDs.size();
+    public String removeLast() {
+        if (consist.isEmpty()) {
+            System.out.println("✗ Cannot remove from empty train.");
+            return null;
+        }
+        String removed = consist.removeLast();
+        System.out.println("✓ Removed " + removed + " from the end.");
+        return removed;
     }
 
     /**
-     * Method to display all unique bogie IDs
+     * Method to display the ordered train consist
      */
-    public void displayUniqueBogieIDs() {
-        System.out.println("--- Unique Bogie IDs in Train ---");
-        System.out.println("Total Unique Bogie IDs: " + bogieIDs.size());
+    public void displayConsist() {
+        System.out.println("--- Current Train Consist (Ordered) ---");
+        System.out.println("Total Bogies: " + consist.size());
 
-        if (bogieIDs.isEmpty()) {
-            System.out.println("No bogies in the train.");
+        if (consist.isEmpty()) {
+            System.out.println("Train is empty.");
         } else {
-            System.out.println("Bogie IDs: " + bogieIDs);
+            System.out.print("Formation: ");
+            for (int i = 0; i < consist.size(); i++) {
+                System.out.print(consist.get(i));
+                if (i < consist.size() - 1) {
+                    System.out.print(" --> ");
+                }
+            }
+            System.out.println();
         }
         System.out.println();
     }
@@ -78,34 +114,36 @@ public class Main {
      * Main method - Entry point of the application
      */
     public static void main(String[] args) {
-        System.out.println("=== UC3: Track Unique Bogie IDs (HashSet) ===\n");
+        System.out.println("=== UC4: Maintain Ordered Bogie IDs (LinkedList) ===\n");
 
         Main trainApp = new Main();
 
-        System.out.println("--- Adding Bogie IDs ---");
-        trainApp.addBogieID("BG001");
-        trainApp.addBogieID("BG002");
-        trainApp.addBogieID("BG003");
-        trainApp.addBogieID("BG004");
+        // Building the initial train
+        System.out.println("--- Adding Initial Bogies ---");
+        trainApp.addLast("Engine");
+        trainApp.addLast("Sleeper");
+        trainApp.addLast("AC");
+        trainApp.addLast("Cargo");
+        trainApp.addLast("Guard");
         System.out.println();
 
-        System.out.println("--- Attempting Duplicate Insertions ---");
-        trainApp.addBogieID("BG001");  // Duplicate
-        trainApp.addBogieID("BG002");  // Duplicate
-        System.out.println();
+        trainApp.displayConsist();
 
-        System.out.println("--- Checking for Existence ---");
-        String checkID = "BG001";
-        if (trainApp.contains(checkID)) {
-            System.out.println("✓ " + checkID + " exists in the system.");
-        } else {
-            System.out.println("✗ " + checkID + " does not exist.");
-        }
-        System.out.println();
+        // Insert a pantry car at position 2
+        System.out.println("--- Inserting Pantry Car at Position 2 ---");
+        trainApp.insertAt(2, "Pantry");
+        trainApp.displayConsist();
 
-        trainApp.displayUniqueBogieIDs();
+        // Remove first bogie
+        System.out.println("--- Removing First Bogie ---");
+        trainApp.removeFirst();
+        trainApp.displayConsist();
 
-        System.out.println("Total Unique Bogie IDs Tracked: " + trainApp.getTotalUniqueIDs());
-        System.out.println("\nProgram execution completed successfully!");
+        // Remove last bogie
+        System.out.println("--- Removing Last Bogie ---");
+        trainApp.removeLast();
+        trainApp.displayConsist();
+
+        System.out.println("Program execution completed successfully!");
     }
 }
