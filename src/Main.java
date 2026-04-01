@@ -15,7 +15,7 @@ import java.util.List;
  * - List Interface: Abstraction over List implementations
  */
 
-public class UC1_InitializeTrainApp {
+public class Main {
 
     // Instance variable to store bogies
     private List<String> bogies;
@@ -23,7 +23,7 @@ public class UC1_InitializeTrainApp {
     /**
      * Constructor to initialize the train consist
      */
-    public UC1_InitializeTrainApp() {
+    public Main() {
         // Create an empty ArrayList to store bogies
         this.bogies = new ArrayList<>();
     }
@@ -54,12 +54,11 @@ public class UC1_InitializeTrainApp {
      */
     public static void main(String[] args) {
         // Create instance of Train App
-        UC1_InitializeTrainApp trainApp = new UC1_InitializeTrainApp();
+        Main trainApp = new Main();
 
         // Display initial summary
         trainApp.displayInitialSummary();
-        //hello
-        //s
+        //hshd
         System.out.println("Program execution completed successfully!");
     }
 }
