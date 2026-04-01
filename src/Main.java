@@ -1,145 +1,168 @@
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * UC5 - Preserve Insertion Order of Bogies (LinkedHashSet)
+ * UC6 - Map Bogie to Capacity (HashMap)
  *
- * Objective: Maintain insertion order while enforcing uniqueness of bogies.
+ * Objective: Associate each bogie with its seating or load capacity
+ * using a key-value mapping structure.
  *
  * Key Concepts:
- * - LinkedHashSet: Hash table with linked list implementation
- * - Stores unique elements while maintaining insertion order
- * - Set Interface: Collection that doesn't allow duplicates
- * - add() Method: Inserts bogie, ignores if already exists
- * - Automatic Deduplication: LinkedHashSet removes duplicates internally
- * - Ordered Iteration: Elements returned in insertion order
+ * - HashMap: Hash table based Map implementation
+ * - Stores data in key-value pairs
+ * - Map Interface: Represents mapping between keys and values
+ * - put() Method: Inserts key-value pair
+ * - Key-Value Association: Binds bogies to their properties
+ * - entrySet() Iteration: Iterates over map entries
+ * - Fast Lookup: Constant-time retrieval using keys
  */
 
 public class Main {
 
-    // LinkedHashSet to store bogies with unique values in insertion order
-    private Set<String> trainFormation;
+    // HashMap to store bogie name to capacity mapping
+    private Map<String, Integer> bogieCapacityMap;
 
     /**
-     * Constructor to initialize the linked hash set
+     * Constructor to initialize the capacity map
      */
     public Main() {
-        this.trainFormation = new LinkedHashSet<>();
+        this.bogieCapacityMap = new HashMap<>();
     }
 
     /**
-     * Method to attach a bogie to the train
-     * @param bogie the bogie to attach
-     * @return true if successfully attached, false if already attached
+     * Method to add or update a bogie's capacity
+     * @param bogieName the name of the bogie
+     * @param capacity the seating or load capacity
      */
-    public boolean attachBogie(String bogie) {
-        boolean attached = trainFormation.add(bogie);
-        if (attached) {
-            System.out.println("✓ Attached bogie: " + bogie);
-        } else {
-            System.out.println("✗ Duplicate bogie - Cannot attach: " + bogie + " (already in formation)");
-        }
-        return attached;
+    public void addBogieCapacity(String bogieName, int capacity) {
+        bogieCapacityMap.put(bogieName, capacity);
+        System.out.println("✓ Added/Updated: " + bogieName + " --> Capacity: " + capacity + " seats");
     }
 
     /**
-     * Method to check if a bogie is in the formation
-     * @param bogie the bogie to check
+     * Method to get capacity of a specific bogie
+     * @param bogieName the name of the bogie
+     * @return capacity or -1 if not found
+     */
+    public int getCapacity(String bogieName) {
+        return bogieCapacityMap.getOrDefault(bogieName, -1);
+    }
+
+    /**
+     * Method to check if a bogie exists in the map
+     * @param bogieName the name of the bogie
      * @return true if exists, false otherwise
      */
-    public boolean contains(String bogie) {
-        return trainFormation.contains(bogie);
+    public boolean containsBogie(String bogieName) {
+        return bogieCapacityMap.containsKey(bogieName);
     }
 
     /**
-     * Method to remove a bogie from the train
-     * @param bogie the bogie to remove
-     * @return true if removed, false if not found
+     * Method to calculate total capacity of all bogies
+     * @return total capacity
      */
-    public boolean removeBogie(String bogie) {
-        boolean removed = trainFormation.remove(bogie);
-        if (removed) {
-            System.out.println("✓ Removed bogie: " + bogie);
-        } else {
-            System.out.println("✗ Bogie not found: " + bogie);
+    public int calculateTotalCapacity() {
+        int totalCapacity = 0;
+        for (int capacity : bogieCapacityMap.values()) {
+            totalCapacity += capacity;
         }
-        return removed;
+        return totalCapacity;
     }
 
     /**
-     * Method to get total number of bogies
-     * @return size of the formation
+     * Method to display all bogies and their capacities
      */
-    public int getTotalBogies() {
-        return trainFormation.size();
-    }
+    public void displayBogieCapacities() {
+        System.out.println("--- Bogie Capacity Details ---");
+        System.out.println("Total Bogies: " + bogieCapacityMap.size());
 
-    /**
-     * Method to display the train formation in order
-     */
-    public void displayFormation() {
-        System.out.println("--- Current Train Formation ---");
-        System.out.println("Total Bogies: " + trainFormation.size());
-
-        if (trainFormation.isEmpty()) {
-            System.out.println("Train formation is empty.");
+        if (bogieCapacityMap.isEmpty()) {
+            System.out.println("No bogies configured.");
         } else {
-            System.out.print("Formation (in attachment order): ");
-            int count = 1;
-            for (String bogie : trainFormation) {
-                System.out.print(count + "." + bogie);
-                if (count < trainFormation.size()) {
-                    System.out.print(" --> ");
-                }
-                count++;
+            System.out.println("\nBogie Name\t\tCapacity (Seats)");
+            System.out.println("-------------------------------------------");
+
+            for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+                String bogieName = entry.getKey();
+                int capacity = entry.getValue();
+                System.out.println(bogieName + "\t\t\t" + capacity);
             }
-            System.out.println();
+
+            System.out.println("-------------------------------------------");
+            System.out.println("Total Train Capacity: " + calculateTotalCapacity() + " seats");
         }
         System.out.println();
+    }
+
+    /**
+     * Method to remove a bogie from the map
+     * @param bogieName the name of the bogie to remove
+     * @return true if removed, false if not found
+     */
+    public boolean removeBogie(String bogieName) {
+        if (bogieCapacityMap.remove(bogieName) != null) {
+            System.out.println("✓ Removed bogie: " + bogieName);
+            return true;
+        } else {
+            System.out.println("✗ Bogie not found: " + bogieName);
+            return false;
+        }
     }
 
     /**
      * Main method - Entry point of the application
      */
     public static void main(String[] args) {
-        System.out.println("=== UC5: Preserve Insertion Order of Bogies (LinkedHashSet) ===\n");
+        System.out.println("=== UC6: Map Bogie to Capacity (HashMap) ===\n");
 
         Main trainApp = new Main();
 
-        // Attach bogies in specific order
-        System.out.println("--- Attaching Bogies in Order ---");
-        trainApp.attachBogie("Engine");
-        trainApp.attachBogie("Sleeper");
-        trainApp.attachBogie("Cargo");
-        trainApp.attachBogie("Guard");
+        // Add bogies with their capacities
+        System.out.println("--- Adding Bogie Capacity Mappings ---");
+        trainApp.addBogieCapacity("Engine", 0);         // Engine doesn't have passenger capacity
+        trainApp.addBogieCapacity("Sleeper", 72);       // Sleeper car
+        trainApp.addBogieCapacity("AC Chair", 80);      // AC Chair car
+        trainApp.addBogieCapacity("First Class", 60);   // First class compartment
+        trainApp.addBogieCapacity("Pantry", 0);         // Pantry car (no passengers)
+        trainApp.addBogieCapacity("Cargo", 0);          // Cargo bogie (no passengers)
+        trainApp.addBogieCapacity("Guard", 0);          // Guard's compartment
         System.out.println();
 
-        trainApp.displayFormation();
+        // Display all mappings
+        trainApp.displayBogieCapacities();
 
-        // Attempt to attach duplicate
-        System.out.println("--- Attempting to Attach Duplicate Bogies ---");
-        trainApp.attachBogie("Sleeper");  // Duplicate - should be ignored
-        trainApp.attachBogie("Cargo");    // Duplicate - should be ignored
-        System.out.println();
-
-        trainApp.displayFormation();
-
-        // Verify existence
-        System.out.println("--- Verifying Existence ---");
-        String checkBogie = "Sleeper";
-        if (trainApp.contains(checkBogie)) {
-            System.out.println("✓ " + checkBogie + " is in the formation.");
+        // Lookup specific capacity
+        System.out.println("--- Capacity Lookup ---");
+        String searchBogie = "Sleeper";
+        int capacity = trainApp.getCapacity(searchBogie);
+        if (capacity != -1) {
+            System.out.println("Capacity of " + searchBogie + ": " + capacity + " seats");
         } else {
-            System.out.println("✗ " + checkBogie + " is not in the formation.");
+            System.out.println(searchBogie + " not found in system.");
         }
         System.out.println();
 
-        // Remove and display
-        System.out.println("--- Removing a Bogie ---");
-        trainApp.removeBogie("Cargo");
-        trainApp.displayFormation();
+        // Check existence
+        System.out.println("--- Existence Check ---");
+        if (trainApp.containsBogie("AC Chair")) {
+            System.out.println("✓ AC Chair is configured in the system.");
+        }
+        System.out.println();
 
-        System.out.println("Total Bogies in Formation: " + trainApp.getTotalBogies());
-        System.out.println("\nProgram execution completed successfully!");
+        // Update capacity
+        System.out.println("--- Updating Capacity ---");
+        trainApp.addBogieCapacity("Sleeper", 75);  // Increased capacity
+        System.out.println();
+
+        // Remove a bogie
+        System.out.println("--- Removing a Bogie ---");
+        trainApp.removeBogie("Pantry");
+        System.out.println();
+
+        // Final display
+        System.out.println("--- Final Train Configuration with Capacities ---");
+        trainApp.displayBogieCapacities();
+
+        System.out.println("Program execution completed successfully!");
     }
 }
