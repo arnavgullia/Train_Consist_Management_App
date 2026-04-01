@@ -62,4 +62,3 @@ public class Main {
         System.out.println("Program execution completed successfully!");
     }
 }
-
