@@ -1,6 +1,6 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 class Bogie {
     String name;
@@ -20,13 +20,14 @@ class Bogie {
 public class Main {
     public static void main(String[] args) {
         List<Bogie> passengerBogies = new ArrayList<>();
-
         passengerBogies.add(new Bogie("Sleeper", 72));
         passengerBogies.add(new Bogie("AC Chair", 60));
         passengerBogies.add(new Bogie("First Class", 40));
 
-        passengerBogies.sort(Comparator.comparingInt(b -> b.capacity));
+        List<Bogie> highCapacityBogies = passengerBogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        System.out.println(passengerBogies);
+        System.out.println(highCapacityBogies);
     }
 }
